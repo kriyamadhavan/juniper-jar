@@ -727,6 +727,61 @@
     </div>
     <p>&copy; 2026 Juniper Jar. All rights reserved.</p>
   </footer>
+<div id="waitlistModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="waitlistTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="closeWaitlist" aria-label="Close">&times;</button>
+    <h3 id="waitlistTitle">Join the List</h3>
+    <p id="waitlistSubtitle">Enter your email to be notified about this collection.</p>
+    <form id="waitlistForm">
+      <div class="field">
+        <input id="waitlistEmail" type="email" required placeholder="you@example.com" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Join List</button>
+    </form>
+  </div>
+</div>
 
+<script>
+  (function () {
+    const modal = document.getElementById('waitlistModal');
+    const closeBtn = document.getElementById('closeWaitlist');
+    const form = document.getElementById('waitlistForm');
+    const emailInput = document.getElementById('waitlistEmail');
+    const subtitle = document.getElementById('waitlistSubtitle');
+    let selectedProduct = '';
+
+    document.querySelectorAll('.join-list-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedProduct = btn.getAttribute('data-product') || 'Juniper Jar';
+        subtitle.textContent = 'Enter your email for updates on ' + selectedProduct + '.';
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        emailInput.focus();
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      form.reset();
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const userEmail = emailInput.value.trim();
+      const subject = encodeURIComponent('Join List: ' + selectedProduct);
+      const body = encodeURIComponent(
+        'Please add me to the list for: ' + selectedProduct + '\nMy email: ' + userEmail
+      );
+      window.location.href = 'mailto:chaitali.b.datta@gmail.com?subject=' + subject + '&body=' + body;
+      closeModal();
+    });
+  })();
+</script>
 </body>
 </html>
